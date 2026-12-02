@@ -108,7 +108,7 @@ async function buscar() {
     let consulta = "primarytype:album";
 
     if (texto !== "") {
-        consulta += ` AND (releasegroup:prepararTexto(texto)ORartist:{prepararTexto(texto)})`;
+        consulta += " AND (releasegroup:" + prepararTexto(texto) + " OR artist:" + prepararTexto(texto) + ")";
     }
 
     if (generoSeleccionado !== "") {
