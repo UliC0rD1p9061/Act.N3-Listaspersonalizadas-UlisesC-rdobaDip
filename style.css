@@ -29,6 +29,7 @@ header {
 
         input {
             width: 85%;
+            min-width: 0;
             padding: 0.8rem;
             font-size: 1.2rem;
             background-color: white;
@@ -56,6 +57,7 @@ header {
             display: flex;
             flex-direction: column;
             gap: 0.4rem;
+            min-width: 0;
 
             label {
                 font-size: 0.9rem;
@@ -103,6 +105,7 @@ header {
         padding: 1vw;
         border-radius: 10px;
         min-width: 0;
+        overflow-wrap: break-word;
 
         .portada {
             width: 100%;

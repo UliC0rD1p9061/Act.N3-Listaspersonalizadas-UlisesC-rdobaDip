@@ -156,12 +156,7 @@ async function buscar() {
     buscarAlbum.disabled = true;
     albumes = [];
 
-    const generosCargados = await cargarGeneros();
-    if (!generosCargados) {
-        mensaje.textContent = "";
-        buscarAlbum.disabled = false;
-        return;
-    }
+    await cargarGeneros();
 
     const data = await consultarAPI(url);
     if (!data) {
@@ -224,7 +219,7 @@ function filtrarRecomendaciones(lista, texto, decada, ano) {
 
         const nombre = album.title.toLowerCase();
         const fecha = album["first-release-date"] || "";
-        const anooAlbum = Number(fecha.slice(0, 4));
+        const anoAlbum = Number(fecha.slice(0, 4));
 
         if (!nombre.includes(texto) && !artista.includes(texto)) {
             return false;
@@ -243,7 +238,7 @@ function filtrarRecomendaciones(lista, texto, decada, ano) {
     });
 }
 
-/* Obtener los generos de un álbum */
+/* Obtener los géneros de un álbum */
 
 function obtenerGeneros(album) {
     const tags = album.tags || [];
